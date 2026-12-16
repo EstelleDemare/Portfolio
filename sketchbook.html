@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff">
+    <meta name="description" content="A visual sketchbook by Estelle Demaré">
+    <title>Estelle Demaré - Sketchbook</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <script src="sketchbook.js" defer></script>
+  </head>
+
+  <body>
+    <site-header class="masthead" page="project" active-sketchbook role="banner"></site-header>
+
+    <main>
+      <section class="home-view" aria-label="Sketchbook photos">
+        <div
+          class="project-grid sketchbook-gallery"
+          data-image-directory="images/slides/sketchbook"
+          data-image-prefix="sketchbook"
+          data-image-total="6"
+        ></div>
+      </section>
+    </main>
+    <div class="preview" aria-hidden="true">
+      <img alt="">
+    </div>
+  </body>
+</html>

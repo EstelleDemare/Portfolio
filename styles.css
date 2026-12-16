@@ -119,23 +119,32 @@ button:focus-visible,
   text-decoration-color: var(--blue);
 }
 
-.work-index,
+.sketchbook-nav,
 .filter-panel {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-columns: 50px minmax(0, 1fr);
   column-gap: 18px;
   align-items: start;
   padding-top: 5px;
 }
 
-.work-index .eyebrow,
+.filter-panel {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.sketchbook-nav {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.sketchbook-nav .eyebrow,
 .filter-panel .eyebrow {
   grid-column: 1;
   grid-row: 1;
   margin-bottom: 0;
 }
 
-.work-options,
 .filter-options {
   grid-column: 2;
   grid-row: 1;
@@ -145,7 +154,7 @@ button:focus-visible,
   gap: 0;
 }
 
-.work-link,
+.sketchbook-link,
 .filter-button {
   display: block;
   width: fit-content;
@@ -154,15 +163,13 @@ button:focus-visible,
   line-height: 1.55;
 }
 
-.filter-panel {
-  margin-left: auto;
-  width: 100%;
-  max-width: 220px;
+.sketchbook-link {
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .filter-button {
   background: transparent;
-  color: inherit;
   cursor: pointer;
   text-align: left;
 }
@@ -184,6 +191,20 @@ button:focus-visible,
   grid-template-columns: repeat(16, minmax(0, 1fr));
   gap: var(--gutter);
   align-content: end;
+}
+
+.sketchbook-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.sketchbook-footer {
+  position: fixed;
+  z-index: 6;
+  bottom: 24px;
+  left: 24px;
 }
 
 .project-card {
@@ -208,10 +229,6 @@ button:focus-visible,
 .project-card:hover::after,
 .project-card:focus-visible::after {
   visibility: visible;
-}
-
-.project-card[hidden] {
-  display: none;
 }
 
 .project-card img {
@@ -242,6 +259,10 @@ button:focus-visible,
   margin: 0;
   font-size: 15px;
   line-height: 1.55;
+}
+
+.case-description .review-link {
+  display: inline;
 }
 
 .back-link {
@@ -290,14 +311,11 @@ button:focus-visible,
   height: 38px;
   place-items: center;
   transform: translateY(-50%);
-  border: 0;
   background: transparent;
   color: var(--blue);
   font-size: 28px;
   line-height: 1;
   cursor: pointer;
-  opacity: 1;
-  transition: opacity 160ms ease;
 }
 
 .slide-previous {
@@ -353,7 +371,7 @@ button:focus-visible,
     padding-left: 32px;
   }
 
-  .back-link {
+  .sketchbook-footer {
     left: 32px;
   }
 }
@@ -365,6 +383,11 @@ button:focus-visible,
 
   body {
     padding: 18px 16px 20px;
+  }
+
+  .sketchbook-footer {
+    bottom: 20px;
+    left: 16px;
   }
 
   .masthead {
@@ -387,13 +410,22 @@ button:focus-visible,
     text-align: left;
   }
 
-  .filter-panel {
-    max-width: none;
+  .masthead[page="project"] .sketchbook-nav,
+  .masthead[page="project"] .filter-panel {
+    display: none;
   }
 
-  .work-index,
+  .sketchbook-nav,
   .filter-panel {
     grid-column: 1 / -1;
+  }
+
+  .filter-panel {
+    grid-row: 2;
+  }
+
+  .sketchbook-nav {
+    grid-row: 3;
   }
 
   .home-view,
@@ -412,8 +444,8 @@ button:focus-visible,
   .case-view {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(min-content, 1fr);
-    gap: 16px;
-    padding-top: 10px;
+    gap: 48px;
+    padding-top: max(10px, calc(50svh - max(26vw, min(30vw, 260px)) - 248px));
   }
 
   .case-view .slideshow {
@@ -438,6 +470,17 @@ button:focus-visible,
   .preview {
     width: min(84vw, 600px);
     display: none;
+  }
+}
+
+@media (min-width: 600px) and (min-height: 600px) and (max-width: 1024px),
+  (min-width: 600px) and (min-height: 600px) and (hover: none) and (pointer: coarse) {
+  .masthead[page="project"] {
+    min-height: auto;
+  }
+
+  .case-view {
+    padding-top: max(10px, calc(50svh - max(26vw, min(30vw, 260px)) - 93px));
   }
 }
 

@@ -3,24 +3,14 @@ const siteFilters = [
   { label: "illustration", value: "illustration" },
   { label: "print", value: "print" },
   { label: "web", value: "web" },
-  { label: "other", value: "other" },
-];
-
-const selectedWorks = [
-  { id: "stok", title: "Draw a straight line and follow it", href: "stok.html" },
-  { id: "zus", title: "Iemands zus", href: "zus.html" },
+  { label: "expo", value: "expo" },
 ];
 
 class SiteHeader extends HTMLElement {
   connectedCallback() {
     const isHome = this.getAttribute("page") === "home";
-    const currentProject = this.getAttribute("current-project");
+    const activeSketchbook = this.hasAttribute("active-sketchbook");
     const activeFilters = new Set((this.getAttribute("active-filters") ?? "").split(/\s+/));
-
-    const workLinks = selectedWorks.map((project) => {
-      const current = currentProject === project.id ? ' aria-current="page"' : "";
-      return `<a class="work-link link-underline" href="${project.href}"${current}><span>${project.title}</span></a>`;
-    }).join("");
 
     const filterLinks = siteFilters.map((filter) => {
       if (isHome) {
@@ -43,13 +33,13 @@ class SiteHeader extends HTMLElement {
           <a class="intro-email" href="mailto:demareestelle3@gmail.com">demareestelle3@gmail.com</a>
         </span>
       </div>
-      <nav class="work-index" aria-label="Selected work">
-        <span class="eyebrow">Selected work</span>
-        <div class="work-options">${workLinks}</div>
-      </nav>
       <nav class="filter-panel" aria-label="Filter projects">
         <span class="eyebrow">Filter</span>
         <div class="filter-options">${filterLinks}</div>
+      </nav>
+      <nav class="sketchbook-nav" aria-label="Sketchbook">
+        <span class="eyebrow">Extra</span>
+        <a class="sketchbook-link link-underline${activeSketchbook ? " is-active" : ""}" href="sketchbook.html"${activeSketchbook ? ' aria-current="page"' : ""}>sketchbook</a>
       </nav>
     `;
   }
