@@ -244,7 +244,7 @@ button:focus-visible,
   grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
   gap: var(--gutter);
   align-items: stretch;
-  padding-top: 32px;
+  padding-top: 12px;
 }
 
 .case-view .slideshow {
@@ -289,7 +289,7 @@ button:focus-visible,
 .slide-frame {
   position: relative;
   display: grid;
-  min-height: min(38.25vw, 680px);
+  min-height: min(38.25vw, calc(100vh - 224px));
   place-items: center;
   overflow: hidden;
 }
@@ -297,7 +297,7 @@ button:focus-visible,
 .slide-image {
   display: block;
   width: 100%;
-  height: min(38.25vw, 680px);
+  height: min(38.25vw, calc(100vh - 224px));
   object-fit: contain;
   transition: opacity 180ms ease;
 }
