@@ -160,7 +160,7 @@ if (slideshow) {
 
     slideImage.classList.add("is-changing");
     slideImage.onload = () => slideImage.classList.remove("is-changing");
-    slideImage.src = `${imageDirectory}/${imagePrefix}${slideNumber}.png`;
+    slideImage.src = `${imageDirectory}/${imagePrefix}${slideNumber}.jpg`;
     slideImage.alt = `${slideLabel} ${currentSlide + 1} of ${slideTotal}`;
     slideCount.textContent = `${String(currentSlide + 1).padStart(2, "0")} / ${slideTotal}`;
   }
