@@ -226,11 +226,13 @@ button:focus-visible,
   display: grid;
   grid-template-columns: minmax(230px, 0.92fr) minmax(0, 1fr);
   gap: var(--gutter);
-  align-items: start;
+  align-items: stretch;
   padding-top: 32px;
 }
 
 .case-copy {
+  display: flex;
+  flex-direction: column;
   max-width: 490px;
   padding: 2px 6vw 0 0;
 }
@@ -243,13 +245,8 @@ button:focus-visible,
 }
 
 .back-link {
-  position: fixed;
-  z-index: 10;
-  bottom: 24px;
-  left: 24px;
   display: inline-block;
-  padding: 6px 8px;
-  background: var(--paper);
+  margin-top: auto;
   font-size: 12px;
 }
 
@@ -414,17 +411,17 @@ button:focus-visible,
 
   .case-view {
     grid-template-columns: 1fr;
-    gap: 38px;
+    grid-template-rows: auto minmax(min-content, 1fr);
+    gap: 16px;
     padding-top: 10px;
+  }
+
+  .case-view .slideshow {
+    order: -1;
   }
 
   .case-copy {
     padding-right: 0;
-  }
-
-  .back-link {
-    bottom: 16px;
-    left: 16px;
   }
 
   .slide-frame,
