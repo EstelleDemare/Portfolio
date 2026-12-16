@@ -134,8 +134,8 @@ button:focus-visible,
 }
 
 .sketchbook-nav {
-  grid-column: 3;
-  grid-row: 2;
+  grid-column: 4;
+  grid-row: 1;
 }
 
 .sketchbook-nav .eyebrow,
@@ -241,21 +241,25 @@ button:focus-visible,
 
 .case-view {
   display: grid;
-  grid-template-columns: minmax(230px, 0.92fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
   gap: var(--gutter);
   align-items: stretch;
   padding-top: 32px;
+}
+
+.case-view .slideshow {
+  order: -1;
 }
 
 .case-copy {
   display: flex;
   flex-direction: column;
   max-width: 490px;
-  padding: 2px 6vw 0 0;
+  padding: 2px 0 0;
 }
 
 .case-description {
-  max-width: 330px;
+  max-width: 390px;
   margin: 0;
   font-size: 15px;
   line-height: 1.55;
@@ -285,7 +289,7 @@ button:focus-visible,
 .slide-frame {
   position: relative;
   display: grid;
-  min-height: min(60vh, 590px);
+  min-height: min(38.25vw, 680px);
   place-items: center;
   overflow: hidden;
 }
@@ -293,7 +297,7 @@ button:focus-visible,
 .slide-image {
   display: block;
   width: 100%;
-  height: min(60vh, 590px);
+  height: min(38.25vw, 680px);
   object-fit: contain;
   transition: opacity 180ms ease;
 }
