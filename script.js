@@ -168,7 +168,41 @@ if (slideshow) {
   showSlide(0);
   previousButton.addEventListener("click", () => showSlide(currentSlide - 1));
   nextButton.addEventListener("click", () => showSlide(currentSlide + 1));
+  let touchStart = null;
+  let suppressTouchClick = false;
+  let suppressTouchClickTimer;
+
+  slideImage.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch") return;
+    touchStart = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    suppressTouchClick = false;
+    window.clearTimeout(suppressTouchClickTimer);
+  });
+  slideImage.addEventListener("pointerup", (event) => {
+    if (event.pointerType !== "touch" || !touchStart || event.pointerId !== touchStart.pointerId) return;
+
+    const deltaX = event.clientX - touchStart.x;
+    const deltaY = event.clientY - touchStart.y;
+    touchStart = null;
+
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+    suppressTouchClick = true;
+    suppressTouchClickTimer = window.setTimeout(() => {
+      suppressTouchClick = false;
+    }, 500);
+    showSlide(currentSlide + (deltaX < 0 ? 1 : -1));
+  });
+  slideImage.addEventListener("pointercancel", () => {
+    touchStart = null;
+  });
   slideImage.addEventListener("click", (event) => {
+    if (suppressTouchClick) {
+      suppressTouchClick = false;
+      window.clearTimeout(suppressTouchClickTimer);
+      return;
+    }
+
     const imageBounds = slideImage.getBoundingClientRect();
     const clickMiddle = imageBounds.left + imageBounds.width / 2;
 

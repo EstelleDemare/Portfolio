@@ -361,7 +361,7 @@ button:focus-visible,
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
   :root {
     --gutter: 14px;
   }
@@ -387,7 +387,7 @@ button:focus-visible,
 
   .intro-copy {
     padding-top: 5px;
-    text-align: right;
+    text-align: left;
   }
 
   .filter-panel {
@@ -402,6 +402,14 @@ button:focus-visible,
   .home-view,
   .case-view {
     min-height: calc(100svh - 270px);
+  }
+
+  .home-view {
+    min-height: calc(100svh - 336px);
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
   .case-view {
@@ -426,8 +434,13 @@ button:focus-visible,
     max-height: 520px;
   }
 
+  .slide-image {
+    touch-action: pan-y;
+  }
+
   .preview {
     width: min(84vw, 600px);
+    display: none;
   }
 }
 
